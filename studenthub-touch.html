@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDENTHUB — Your Academic Universe</title>
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#181818;--line:#292929;--red:#ff2638;--red2:#b90018;--white:#f5f5f5;--muted:#929292;--green:#71d6a1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+.sidebar{background:#0d0d0d;border-right:1px solid var(--line);padding:26px 17px;display:flex;flex-direction:column;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.brand-mark{width:37px;height:37px;border-radius:11px;background:linear-gradient(145deg,var(--red),#71000d);display:grid;place-items:center;font-weight:900;box-shadow:0 8px 24px #ff263833}.brand-name{font-size:16px;font-weight:900;letter-spacing:1.6px}.brand-name span{color:var(--red)}
+.nav-label{color:#666;font-size:10px;letter-spacing:1.8px;font-weight:800;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aaa;text-align:left;padding:12px;border-radius:10px;display:flex;align-items:center;gap:12px;font-size:13px;transition:.2s}.nav button:hover,.nav button.active{background:#241013;color:white}.nav button.active{box-shadow:inset 3px 0 var(--red)}.nav .ico{width:18px;text-align:center;font-size:16px}.side-bottom{margin-top:auto;border:1px solid #302023;background:linear-gradient(145deg,#1c1012,#111);border-radius:14px;padding:15px}.side-bottom b{font-size:12px}.side-bottom p{font-size:11px;color:var(--muted);line-height:1.5}.side-bottom button{background:var(--red);color:white;border:0;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:800}
+.main{padding:28px 34px 40px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.eyebrow{font-size:10px;color:var(--red);font-weight:900;letter-spacing:2px}.topbar h1{font-size:26px;margin:5px 0 0;letter-spacing:-.8px}.top-actions{display:flex;align-items:center;gap:12px}.date{font-size:12px;color:var(--muted)}.avatar{width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background:#2a1115;border:1px solid #5d1b25;color:#ff8b96;font-weight:800}
+.hero{position:relative;overflow:hidden;background:linear-gradient(110deg,#241014 0%,#160d0f 48%,#111 100%);border:1px solid #482027;border-radius:18px;padding:27px 30px;margin-bottom:22px;min-height:172px}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #ff263822;border-radius:50%;right:65px;top:-95px;box-shadow:0 0 0 28px #ff263808,0 0 0 58px #ff263805}.hero-content{position:relative;z-index:1;max-width:600px}.hero h2{font-size:25px;margin:8px 0}.hero p{font-size:12px;color:#c2b4b5;margin:0 0 17px}.hero button,.primary{background:var(--red);border:0;color:white;border-radius:9px;padding:10px 15px;font-size:11px;font-weight:850;box-shadow:0 8px 22px #ff263826}.hero button:hover,.primary:hover{background:#e3192b}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:30px;height:30px;border-radius:9px;background:#291216;color:#ff6673;display:grid;place-items:center}.stat strong{display:block;font-size:25px;margin:13px 0 4px}.stat small{font-size:10px;color:var(--muted)}.up{color:var(--green)!important}
+.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin-bottom:16px}.panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.panel h3{font-size:14px;margin:0}.sub{font-size:10px;color:var(--muted)}.text-btn{background:none;border:0;color:#ff6673;font-size:10px;font-weight:800}
+.task{display:flex;align-items:center;gap:11px;padding:11px 0;border-top:1px solid #222}.task:first-of-type{border-top:0}.task input{accent-color:var(--red);width:15px;height:15px}.task-main{flex:1;min-width:0}.task-main b{display:block;font-size:11px;font-weight:650}.task-main small{font-size:10px;color:var(--muted)}.pill{font-size:9px;padding:5px 8px;border-radius:20px;background:#291216;color:#ff7883}.pill.low{background:#17241e;color:#85d8a9}.pill.mid{background:#292313;color:#e7c477}
+.course{padding:12px 0;border-top:1px solid #222}.course:first-of-type{border-top:0}.course-line{display:flex;justify-content:space-between;gap:12px;font-size:11px;margin-bottom:9px}.course-line span:last-child{color:var(--muted)}.bar{height:6px;border-radius:8px;background:#292929;overflow:hidden}.bar i{height:100%;display:block;background:linear-gradient(90deg,#a90019,var(--red));border-radius:8px}
+.schedule-row{display:grid;grid-template-columns:55px 1fr;gap:10px;padding:9px 0;border-top:1px solid #222}.schedule-row:first-of-type{border-top:0}.schedule-row time{font-size:10px;color:var(--muted);padding-top:2px}.class-card{border-left:2px solid var(--red);background:#1a1213;padding:9px 11px;border-radius:0 8px 8px 0}.class-card b{font-size:11px}.class-card small{display:block;color:var(--muted);font-size:9px;margin-top:4px}
+.focus{display:flex;align-items:center;gap:18px}.timer{width:95px;height:95px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at center,#121212 57%,transparent 59%),conic-gradient(var(--red) 0 72%,#333 72%);font-size:17px;font-weight:800}.focus-copy{flex:1}.focus-copy b{font-size:12px}.focus-copy p{font-size:10px;color:var(--muted);line-height:1.5}.focus-copy button{background:#2b1115;border:1px solid #56202a;color:#ff7a85;border-radius:8px;padding:8px 11px;font-size:10px;font-weight:800}
+.section-view{display:none}.section-view.active{display:block}.section-title{font-size:22px;margin:0 0 5px}.section-desc{color:var(--muted);font-size:12px;margin:0 0 22px}.empty{color:var(--muted);font-size:12px;padding:20px 0}.note-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.note{background:#181818;border:1px solid var(--line);border-radius:12px;padding:15px;min-height:120px}.note b{font-size:12px}.note p{font-size:10px;color:var(--muted);line-height:1.5}.note small{color:#ff7883;font-size:9px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px}.toolbar input,.toolbar select,.modal input,.modal textarea{background:#0d0d0d;border:1px solid #333;color:white;border-radius:8px;padding:10px;font-size:11px;outline:none}.toolbar input:focus,.modal input:focus,.modal textarea:focus{border-color:var(--red)}
+.modal-wrap{display:none;position:fixed;inset:0;background:#000b;z-index:5;place-items:center;padding:18px}.modal-wrap.show{display:grid}.modal{width:min(430px,100%);background:#151515;border:1px solid #3b2528;border-radius:16px;padding:20px;box-shadow:0 20px 80px #000}.modal h3{margin:0 0 15px;font-size:16px}.modal form{display:grid;gap:10px}.modal textarea{min-height:90px;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}.ghost{background:#222;color:#ddd;border:1px solid #333;border-radius:8px;padding:9px 12px;font-size:11px}
+.toast{position:fixed;bottom:22px;right:22px;background:#211316;border:1px solid #63232d;color:#fff;padding:12px 16px;border-radius:10px;font-size:11px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+.mobile-menu{display:none;background:#1c1c1c;border:1px solid #333;color:white;border-radius:8px;padding:8px 10px}
+@media(max-width:950px){.app{grid-template-columns:205px 1fr}.main{padding:23px}.grid{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}.note-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{position:fixed;z-index:4;top:0;bottom:0;left:-260px;width:245px;transition:.25s;box-shadow:15px 0 40px #0008}.sidebar.open{left:0}.main{padding:20px 15px}.mobile-menu{display:inline-block}.topbar{gap:10px}.topbar h1{font-size:21px}.date{display:none}.hero{padding:22px 19px}.hero:after{right:-130px}.hero h2{font-size:21px}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:21px}.note-grid{grid-template-columns:1fr}.focus{gap:12px}.timer{width:82px;height:82px;font-size:15px}}
+.row-actions{display:flex;gap:4px;margin-left:6px;flex-shrink:0}
+.row-actions button{background:none;border:0;color:#8a8a8a;font-size:13px;padding:5px 8px;border-radius:6px}
+.row-actions button:hover{color:#ff6673;background:#241013}
+.note .row-actions{margin:12px 0 0 -8px}
+.note .row-actions button{font-size:10px;font-weight:700}
+.scrim{display:none}
+.scrim.show{display:block;position:fixed;inset:0;background:#000a;z-index:3}
+button,.nav button,.task,.note,.stat{-webkit-tap-highlight-color:transparent}
+button,.nav button,.text-btn,.task{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+button:active{transform:scale(.97)}
+.nav button:active{background:#241013}
+.task:active,.note:active,.stat:active{background:#161616}
+@media (pointer:coarse){
+  .nav button{padding:14px 12px;min-height:48px}
+  .text-btn,.hero button,.primary,.ghost,.focus-copy button,.side-bottom button,.mobile-menu{min-height:42px;padding:11px 15px}
+  .task{padding:14px 0;cursor:pointer}
+  .task input{width:22px;height:22px}
+  .toolbar input,.toolbar select,.modal input,.modal textarea{font-size:16px;padding:12px}
+  .modal-actions button{min-height:44px;padding:11px 16px}
+  .mobile-menu{width:44px;height:44px;padding:0}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brand-mark">S</div><div class="brand-name">STUDENT<span>HUB</span></div></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="dashboard"><span class="ico">▦</span> Dashboard</button>
+    <button data-view="courses"><span class="ico">◫</span> My Courses</button>
+    <button data-view="notes"><span class="ico">▤</span> Notes</button>
+    <button data-view="assignments"><span class="ico">☑</span> Assignments</button>
+    <button data-view="timetable"><span class="ico">▦</span> Timetable</button>
+    <button data-view="focus"><span class="ico">◷</span> Focus Mode</button>
+  </nav></div>
+  <div class="side-bottom"><b>STAY ON TRACK.</b><p>Small steps every day create big results. Keep your momentum going.</p><button id="sideAdd">＋ Add a task</button></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main">
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">YOUR ACADEMIC UNIVERSE</div><h1 id="pageHeading">Dashboard</h1></div></div><div class="top-actions"><span class="date" id="today"></span><div class="avatar">S</div></div></header>
+
+<section class="section-view active" id="dashboard">
+  <div class="hero"><div class="hero-content"><div class="eyebrow">MONDAY MOTIVATION · EVERY DAY</div><h2>Make today count.</h2><p>Your goals are waiting. Stay focused, keep learning, and build the future you imagine.</p><button id="heroAdd">＋ Add new task</button></div></div>
+  <div class="grid">
+    <div class="stat"><div class="stat-top">COURSES <span class="stat-icon">◫</span></div><strong>06</strong><small>Active learning paths</small></div>
+    <div class="stat"><div class="stat-top">TASKS LEFT <span class="stat-icon">☑</span></div><strong id="taskCount">03</strong><small>Keep your streak alive</small></div>
+    <div class="stat"><div class="stat-top">STUDY HOURS <span class="stat-icon">◷</span></div><strong>18.5</strong><small class="up">↑ 2.5 hrs this week</small></div>
+    <div class="stat"><div class="stat-top">OVERALL PROGRESS <span class="stat-icon">↗</span></div><strong>76%</strong><small>You're making progress</small></div>
+  </div>
+  <div class="columns"><div>
+    <div class="panel"><div class="panel-head"><h3>Today's priorities</h3><button class="text-btn" id="addTaskTop">＋ ADD TASK</button></div><div id="taskList"></div></div>
+    <div class="panel"><div class="panel-head"><h3>Course progress</h3><span class="sub">SEMESTER OVERVIEW</span></div>
+      <div class="course"><div class="course-line"><b>Python Programming</b><span>85%</span></div><div class="bar"><i style="width:85%"></i></div></div>
+      <div class="course"><div class="course-line"><b>Data Structures</b><span>72%</span></div><div class="bar"><i style="width:72%"></i></div></div>
+      <div class="course"><div class="course-line"><b>Mathematics</b><span>60%</span></div><div class="bar"><i style="width:60%"></i></div></div>
+      <div class="course"><div class="course-line"><b>Communication Skills</b><span>90%</span></div><div class="bar"><i style="width:90%"></i></div></div>
+    </div>
+  </div><div>
+    <div class="panel"><div class="panel-head"><h3>Today's timetable</h3><button class="text-btn" data-go="timetable">VIEW ALL</button></div>
+      <div class="schedule-row"><time>09:00 AM</time><div class="class-card"><b>Python Programming</b><small>Lab 02 · 60 minutes</small></div></div>
+      <div class="schedule-row"><time>11:00 AM</time><div class="class-card"><b>Data Structures</b><small>Room 204 · 60 minutes</small></div></div>
+      <div class="schedule-row"><time>01:30 PM</time><div class="class-card"><b>Communication Skills</b><small>Room 105 · 45 minutes</small></div></div>
+    </div>
+    <div class="panel"><div class="panel-head"><h3>Focus session</h3><span class="sub">POMODORO</span></div><div class="focus"><div class="timer" id="miniTimer">25:00</div><div class="focus-copy"><b>Deep work starts here.</b><p>25 minutes of focus. One goal. Zero distractions.</p><button data-go="focus">OPEN FOCUS MODE →</button></div></div></div>
+  </div></div>
+</section>
+
+<section class="section-view" id="courses"><h2 class="section-title">My Courses</h2><p class="section-desc">Your learning paths, all in one place.</p><div class="grid">
+  <div class="stat"><div class="stat-top">PROGRAMMING <span class="stat-icon">⌘</span></div><strong>Python</strong><small>85% completed</small><div class="bar" style="margin-top:13px"><i style="width:85%"></i></div></div>
+  <div class="stat"><div class="stat-top">CORE CS <span class="stat-icon">▤</span></div><strong>Data Structures</strong><small>72% completed</small><div class="bar" style="margin-top:13px"><i style="width:72%"></i></div></div>
+  <div class="stat"><div class="stat-top">MATH <span class="stat-icon">∑</span></div><strong>Mathematics</strong><small>60% completed</small><div class="bar" style="margin-top:13px"><i style="width:60%"></i></div></div>
+  <div class="stat"><div class="stat-top">LANGUAGE <span class="stat-icon">Aa</span></div><strong>English</strong><small>90% completed</small><div class="bar" style="margin-top:13px"><i style="width:90%"></i></div></div>
+</div></section>
+
+<section class="section-view" id="notes"><h2 class="section-title">My Notes</h2><p class="section-desc">Keep your ideas and study notes organised.</p><div class="toolbar"><input id="noteTitle" placeholder="Note title"><input id="noteBody" placeholder="Write a quick note..."><button class="primary" id="saveNote">＋ Save note</button></div><div class="note-grid" id="noteGrid"></div></section>
+
+<section class="section-view" id="assignments"><h2 class="section-title">Assignments</h2><p class="section-desc">Track your deadlines and keep every submission under control.</p><div class="panel"><div class="panel-head"><h3>Assignment tracker</h3><button class="text-btn" id="addTaskAssignments">＋ ADD ASSIGNMENT</button></div><div id="assignmentList"></div></div></section>
+
+<section class="section-view" id="timetable"><h2 class="section-title">Weekly Timetable</h2><p class="section-desc">A clear plan makes a focused week.</p><div class="panel">
+  <div class="schedule-row"><time>MON · 09:00</time><div class="class-card"><b>Python Programming</b><small>Computer Lab 02</small></div></div>
+  <div class="schedule-row"><time>MON · 11:00</time><div class="class-card"><b>Data Structures</b><small>Room 204</small></div></div>
+  <div class="schedule-row"><time>TUE · 10:00</time><div class="class-card"><b>Mathematics</b><small>Room 106</small></div></div>
+  <div class="schedule-row"><time>WED · 09:00</time><div class="class-card"><b>AI Fundamentals</b><small>Room 302</small></div></div>
+  <div class="schedule-row"><time>THU · 11:00</time><div class="class-card"><b>Communication Skills</b><small>Room 105</small></div></div>
+  <div class="schedule-row"><time>FRI · 02:00</time><div class="class-card"><b>Practical Session</b><small>Computer Lab 01</small></div></div>
+</div></section>
+
+<section class="section-view" id="focus"><h2 class="section-title">Focus Mode</h2><p class="section-desc">Give one task your full attention. You've got this.</p><div class="panel" style="max-width:550px"><div class="eyebrow">POMODORO TIMER</div><div style="display:flex;justify-content:center;padding:25px"><div class="timer" id="bigTimer" style="width:180px;height:180px;font-size:32px">25:00</div></div><div style="text-align:center"><h3 id="focusState">Ready when you are.</h3><p class="sub">Focus for 25 minutes, then take a short break.</p><div class="toolbar" style="justify-content:center;margin-top:18px"><button class="primary" id="startTimer">START</button><button class="ghost" id="resetTimer">RESET</button></div></div></div></section>
+</main></div>
+
+<div class="modal-wrap" id="taskModal"><div class="modal"><h3 id="taskModalTitle">Add a new task</h3><form id="taskForm"><input id="newTask" placeholder="What do you need to do?" required><select id="taskPriority"><option value="High">High priority</option><option value="Medium" selected>Medium priority</option><option value="Low">Low priority</option></select><div class="modal-actions"><button type="button" class="ghost" id="cancelModal">Cancel</button><button class="primary" type="submit">Save task</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let tasks=[{title:"Review Python functions",detail:"Programming · Today",priority:"High",done:false},{title:"Complete data structures notes",detail:"Computer Science · Today",priority:"Medium",done:false},{title:"Read communication skills chapter",detail:"English · Tomorrow",priority:"Low",done:false}];
+let notes=[{title:"Python — Functions",body:"A function is a reusable block of code. Use def to define a function.",tag:"PROGRAMMING"},{title:"DS — Stack",body:"Stack follows LIFO: Last In, First Out. Main operations: push and pop.",tag:"COMPUTER SCIENCE"}];
+function toast(msg){let t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function renderTasks(){let html=tasks.map((t,i)=>`<div class="task"><input type="checkbox" data-task="${i}" ${t.done?"checked":""}><div class="task-main"><b style="${t.done?"text-decoration:line-through;color:#777":""}">${escapeHtml(t.title)}</b><small>${t.detail||"Student task"}</small></div><span class="pill ${t.priority==="Low"?"low":t.priority==="Medium"?"mid":""}">${t.priority}</span><span class="row-actions"><button data-edit-task="${i}" aria-label="Edit task">✎</button><button data-del-task="${i}" aria-label="Delete task">✕</button></span></div>`).join("");$("#taskList").innerHTML=html||'<div class="empty">No tasks yet. Add one to get started.</div>';$("#assignmentList").innerHTML=html||'<div class="empty">No assignments yet.</div>';$("#taskCount").textContent=String(tasks.filter(t=>!t.done).length).padStart(2,"0");}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderNotes(){$("#noteGrid").innerHTML=notes.map((n,i)=>`<article class="note"><small>${escapeHtml(n.tag)}</small><h3 style="margin:9px 0">${escapeHtml(n.title)}</h3><p>${escapeHtml(n.body)}</p><div class="row-actions"><button data-edit-note="${i}">✎ Edit</button><button data-del-note="${i}">✕ Delete</button></div></article>`).join("")||'<div class="empty">No notes yet. Create your first note above.</div>'}
+function openModal(idx){editingTask=typeof idx==="number"?idx:null;const editing=editingTask!==null;$("#taskModalTitle").textContent=editing?"Edit task":"Add a new task";$("#newTask").value=editing?tasks[editingTask].title:"";$("#taskPriority").value=editing?tasks[editingTask].priority:"Medium";$("#taskModal").classList.add("show");$("#newTask").focus()}function closeModal(){$("#taskModal").classList.remove("show")}
+function go(view){$$(".section-view").forEach(s=>s.classList.toggle("active",s.id===view));$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===view));$("#pageHeading").textContent=view==="dashboard"?"Dashboard":view==="focus"?"Focus Mode":view.charAt(0).toUpperCase()+view.slice(1);closeMenu();}
+$$(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));$$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+["#heroAdd","#addTaskTop","#sideAdd","#addTaskAssignments"].forEach(s=>$(s).addEventListener("click",openModal));$("#cancelModal").onclick=closeModal;$("#taskModal").addEventListener("click",e=>{if(e.target===$("#taskModal"))closeModal()});
+$("#taskForm").addEventListener("submit",e=>{e.preventDefault();const title=$("#newTask").value.trim(),priority=$("#taskPriority").value;if(editingTask!==null){tasks[editingTask].title=title;tasks[editingTask].priority=priority;toast("Task updated.")}else{tasks.unshift({title,detail:"Personal task · Added just now",priority,done:false});toast("Task added successfully.")}editingTask=null;renderTasks();$("#newTask").value="";closeModal()});
+document.addEventListener("change",e=>{if(e.target.matches("[data-task]")){tasks[+e.target.dataset.task].done=e.target.checked;renderTasks();toast(e.target.checked?"Task completed. Nice work!":"Task moved back to pending.");}});
+$("#saveNote").onclick=()=>{let title=$("#noteTitle").value.trim(),body=$("#noteBody").value.trim();if(!title||!body){toast("Enter a title and note first.");return}if(editingNote!==null){notes[editingNote].title=title;notes[editingNote].body=body;toast("Note updated.")}else{notes.unshift({title,body,tag:"QUICK NOTE"});toast("Note saved.")}resetNoteForm();renderNotes()};
+$("#menuBtn").onclick=()=>toggleMenu(!$("#sidebar").classList.contains("open"));
+let seconds=1500,interval=null;function displayTimer(){let s=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");$("#bigTimer").textContent=s;$("#miniTimer").textContent=s}
+$("#startTimer").onclick=()=>{if(interval){clearInterval(interval);interval=null;$("#startTimer").textContent="RESUME";$("#focusState").textContent="Paused. Take a breath.";return}$("#startTimer").textContent="PAUSE";$("#focusState").textContent="Focus session in progress.";interval=setInterval(()=>{if(seconds>0){seconds--;displayTimer()}else{clearInterval(interval);interval=null;$("#startTimer").textContent="START";$("#focusState").textContent="Session complete. Great work!";toast("Focus session complete!")}},1000)};
+$("#resetTimer").onclick=()=>{clearInterval(interval);interval=null;seconds=1500;displayTimer();$("#startTimer").textContent="START";$("#focusState").textContent="Ready when you are."};
+$("#today").textContent=new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});renderTasks();renderNotes();displayTimer();
+/* ---- Editing and deleting ---- */
+let editingTask=null,editingNote=null;
+function resetNoteForm(){editingNote=null;$("#noteTitle").value="";$("#noteBody").value="";$("#saveNote").textContent="＋ Save note"}
+document.addEventListener("click",e=>{
+  const et=e.target.closest("[data-edit-task]");
+  if(et){openModal(+et.dataset.editTask);return}
+  const dt=e.target.closest("[data-del-task]");
+  if(dt){if(!confirm("Delete this task?"))return;tasks.splice(+dt.dataset.delTask,1);renderTasks();toast("Task deleted.");return}
+  const en=e.target.closest("[data-edit-note]");
+  if(en){editingNote=+en.dataset.editNote;$("#noteTitle").value=notes[editingNote].title;$("#noteBody").value=notes[editingNote].body;$("#saveNote").textContent="✓ Update note";go("notes");$("#noteTitle").focus();return}
+  const dn=e.target.closest("[data-del-note]");
+  if(dn){if(!confirm("Delete this note?"))return;notes.splice(+dn.dataset.delNote,1);resetNoteForm();renderNotes();toast("Note deleted.");return}
+});
+
+/* ---- Touch support ---- */
+const mobileMQ=window.matchMedia("(max-width:650px)");
+function toggleMenu(open){$("#sidebar").classList.toggle("open",open);$("#scrim").classList.toggle("show",open);}
+function closeMenu(){toggleMenu(false)}
+$("#scrim").addEventListener("click",closeMenu);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();closeModal()}});
+// Lets iOS Safari apply :active press styles to every tappable element
+document.addEventListener("touchstart",()=>{},{passive:true});
+// Tapping the task text toggles its checkbox (easier than hitting a small box)
+document.addEventListener("click",e=>{const main=e.target.closest(".task-main");if(main){const box=main.parentElement.querySelector("input[type=checkbox]");if(box){box.click()}}});
+// Swipe right from the left edge opens the menu; swipe left closes it
+let tx=0,ty=0,tracking=false;
+document.addEventListener("touchstart",e=>{if(!mobileMQ.matches||e.touches.length!==1){tracking=false;return}tx=e.touches[0].clientX;ty=e.touches[0].clientY;tracking=true},{passive:true});
+document.addEventListener("touchend",e=>{if(!tracking||!mobileMQ.matches)return;tracking=false;const t=e.changedTouches[0];const dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx)*0.7)return;const open=$("#sidebar").classList.contains("open");if(dx>0&&!open&&tx<28)toggleMenu(true);else if(dx<0&&open)closeMenu();},{passive:true});
+document.addEventListener("touchcancel",()=>{tracking=false},{passive:true});
+</script>
+</body>
+</html>
